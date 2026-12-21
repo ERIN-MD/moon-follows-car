@@ -1,0 +1,124 @@
+<!-- DRAFT COPY - rewrite in your own words before submitting -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Moon is following your car. Is it chasing you, or are you just small? A playable night drive.">
+  <title>The Moon Is Following Your Car</title>
+  <link rel="stylesheet" href="styles.css?v=20261221b">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to the drive</a>
+
+  <main class="layout" id="main">
+    <header class="hero">
+      <h1>The Moon is following <em>your</em> car.</h1>
+      <p class="lede">Look out your window. Streetlights fly past. Hills crawl. The Moon just… keeps up. Is it chasing you — or are you just <strong>small</strong>?</p>
+      <div class="predict">
+        <p class="predict-q" id="predict-q">Guess first: you floor it. The Moon…</p>
+        <div class="btn-row" role="group" aria-labelledby="predict-q">
+          <button type="button" class="predict-btn" aria-pressed="false" data-predict="behind">falls behind</button>
+          <button type="button" class="predict-btn" aria-pressed="false" data-predict="keeps">keeps up</button>
+          <button type="button" class="predict-btn" aria-pressed="false" data-predict="ahead">races ahead</button>
+        </div>
+        <p id="predict-result" class="result" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <section class="scene-panel" aria-label="Your night drive">
+      <div id="scene-wrap">
+        <canvas id="scene" width="1120" height="640" role="img" aria-label="A night drive: streetlights whiz past, hills drift slowly, and the Moon stays in the same spot in your window."></canvas>
+        <p class="scene-tag" id="scene-tag">your window, right now</p>
+      </div>
+      <div class="drive-controls">
+        <div class="control-head">
+          <label for="speed">Your speed</label>
+          <output id="speed-out" for="speed">60 km/h</output>
+        </div>
+        <input type="range" id="speed" min="0" max="160" step="1" value="60" aria-describedby="drive-result">
+        <div class="btn-row">
+          <button type="button" id="floor-btn">Floor it</button>
+          <button type="button" id="pause-btn">Pause</button>
+          <button type="button" id="reset-btn">Reset trip</button>
+        </div>
+        <p id="drive-result" class="result" aria-live="polite"></p>
+        <p class="small">You've driven <strong id="distance-travelled">0.00 km</strong> on this trip. The Moon hasn't budged. Suspicious?</p>
+      </div>
+    </section>
+
+    <section class="stage" aria-labelledby="race-h">
+      <h2 id="race-h">The race nobody wins</h2>
+      <p>Everything outside your window is sweeping across your view. Here's how fast — live, at your speed. Drag the speed up and watch who even notices.</p>
+      <div class="race" id="race">
+        <div class="race-row">
+          <span class="race-name">Streetlight <span class="race-dist">10 m away</span></span>
+          <div class="bar"><div class="bar-fill fill-lamp" id="bar-lamp"></div></div>
+          <strong class="race-rate" id="rate-lamp">–</strong>
+        </div>
+        <div class="race-row">
+          <span class="race-name">Hills <span class="race-dist">2 km away</span></span>
+          <div class="bar"><div class="bar-fill fill-hills" id="bar-hills"></div></div>
+          <strong class="race-rate" id="rate-hills">–</strong>
+        </div>
+        <div class="race-row">
+          <span class="race-name">Plane <span class="race-dist">10 km away</span></span>
+          <div class="bar"><div class="bar-fill fill-plane" id="bar-plane"></div></div>
+          <strong class="race-rate" id="rate-plane">–</strong>
+        </div>
+        <div class="race-row race-moon">
+          <span class="race-name">The Moon <span class="race-dist">384,400 km away</span></span>
+          <div class="bar"><div class="bar-fill fill-moon" id="bar-moon"></div></div>
+          <strong class="race-rate" id="rate-moon">–</strong>
+        </div>
+      </div>
+      <p class="small">Bars are squished so the Moon's sliver is visible at all. The real gap is far bigger: at any speed, a streetlight sweeps across your view about <strong>38 million times</strong> faster than the Moon.</p>
+    </section>
+
+    <section class="stage aha" aria-labelledby="aha-h">
+      <h2 id="aha-h">Drive all night. Then keep going.</h2>
+      <p>How far do you have to drive before the Moon shifts by <em>its own width</em> in your window? Try it:</p>
+      <div class="btn-row">
+        <button type="button" class="drive-btn" data-drive="10">Drive 10 km</button>
+        <button type="button" class="drive-btn" data-drive="100">Drive 100 km</button>
+        <button type="button" class="drive-btn" data-drive="1000">Drive 1,000 km</button>
+        <button type="button" id="aha-reset">Start over</button>
+      </div>
+      <div class="aha-meter" aria-hidden="true"><div class="aha-fill" id="aha-fill"></div></div>
+      <p id="aha-result" class="result big" aria-live="polite">You haven't driven anywhere yet. The Moon is exactly where it was.</p>
+      <p class="small">For comparison: to shift a streetlight 10 m away by that same Moon-width, you only need to roll forward about <strong>9 centimetres</strong>.</p>
+    </section>
+
+    <section class="stage" aria-labelledby="sandbox-h">
+      <h2 id="sandbox-h">Your turn: put anything outside the window</h2>
+      <p>Pick something, slide it near or far, and drive. The farther it sits, the more it behaves like the Moon.</p>
+      <div class="btn-row" role="group" aria-label="Choose an object">
+        <button type="button" class="preset-btn" aria-pressed="false" data-preset="lamp" data-distance="10">Streetlight</button>
+        <button type="button" class="preset-btn" aria-pressed="true" data-preset="tree" data-distance="100">Tree</button>
+        <button type="button" class="preset-btn" aria-pressed="false" data-preset="mountain" data-distance="5000">Mountain</button>
+        <button type="button" class="preset-btn" aria-pressed="false" data-preset="plane" data-distance="10000">Plane</button>
+        <button type="button" class="preset-btn" aria-pressed="false" data-preset="moon" data-distance="384400000">The Moon</button>
+      </div>
+      <div class="control-head">
+        <label for="sandbox-distance">How far away is <span id="sandbox-name">the tree</span>?</label>
+        <output id="sandbox-out" for="sandbox-distance">100 m</output>
+      </div>
+      <input type="range" id="sandbox-distance" min="0" max="1000" step="1" value="165">
+      <p id="sandbox-result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="stage verdict" aria-labelledby="verdict-h">
+      <h2 id="verdict-h">So… is it chasing you?</h2>
+      <p id="verdict-text">Nope. The Moon isn't following you, and it isn't keeping up. It's just so far away that your whole drive barely changes the direction to it — like moving one step and expecting a faraway mountain to jump sideways. You're not being followed. You're just small, and the Moon is far.</p>
+      <p class="small">Distances in the picture are compressed so you can see the slow stuff drift; every number on this page uses the real distances. Moon: 384,400 km.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>DRAFT COPY - rewrite in your own words before submitting</p>
+  </footer>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <script src="app.js?v=20261221b" defer></script>
+</body>
+</html>
